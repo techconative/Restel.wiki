@@ -17,3 +17,4 @@ Below Table shows the list of headers, description, format and examples for bett
 | base_url |The URL of the Rest Application which needs to test, should be in the format  <protocol>://<host>:<port>/<base_path> | String | Mandatory | https://myservice.io/v2
 | default_headers | Default headers which will be added to each of the RestAPI request headers which need to be tested. Should be Json format. | Json | Optional | {"Content-Type":"application/json","Accept":"application/json"}
 
+
