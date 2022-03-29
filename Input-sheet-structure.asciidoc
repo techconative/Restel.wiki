@@ -79,3 +79,18 @@ This represents the logical grouping of similar scenarios.
   }
 }
 ``
+|=======================
+
+## Test_Suite:
+
+Represents the list of suites that are part of the test.
+
+[options="header"]
+|=======================
+| Header Name | Description | Type | Mandatory/Optional | Example
+| suite_unique_name| Name of the Test Suite should be unique. Duplicate names should not exist.   | String| Mandatory| user_crud_test_suite
+| user_service_suitesuite_description| Description about the Test suite | String | Optional | Suite to evaluate a crud on the user_service
+| depends_on | Sometimes other Test Suite needs to execute first before the current Test Suite. Name of the Test Suite from suite_unique_name which it depends on.   | Comma Separated String | Optional | user_registration_suite,user_validation_suite
+| suite_params | Parameters thats need to be passed into the Test Suite APIs | Json | Optional | {"user":"John"}
+| suite_enable | To enable or disable invocations of APIs for the current suite. Default : TRUE. | Boolean | Optional | TRUE
+|=======================
