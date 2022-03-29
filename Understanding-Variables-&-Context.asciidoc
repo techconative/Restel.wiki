@@ -80,7 +80,8 @@ OAuth based authentication has become a de facto standard for most of the applic
 	}
   }
 }
-``` 
+
+```
 
 [options="header"]
 |=======================
@@ -123,3 +124,15 @@ If you're using resource owner password while invoking the application then use 
 | scope | Optional | Space separated String | emailId personal groups
 | password | Mandatory | String | ThisIsACrazyPassword
 |=======================
+
+
+### Response Middleware
+
+### Response Writer Middleware
+If you want required to record the response in a file then use this middleware it will write the response payload to the local file. Should provide the path to where the response has to be written.
+
+```
+{
+  "write": “<filePath>”
+}
+```
