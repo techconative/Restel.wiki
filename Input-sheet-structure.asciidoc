@@ -11,11 +11,13 @@ Base_config sheet, should contain the basic necessary information on the Rest Ap
 
 Below Table shows the list of headers, description, format and examples for better understanding.
 
-| Header Name | Description | Type | Mandatory/Optional | Example |
-| ------ | ------ | ------ | ------ | ------ |
-| app_name | Give a name to the Rest Application which needs to be Tested.  | String | Optional |PetStore Test Application |
-| base_url |The URL of the Rest Application which needs to test, should be in the format  <protocol>://<host>:<port>/<base_path> | String | Mandatory | https://myservice.io/v2 |
-| default_headers | Default headers which will be added to each of the RestAPI request headers which need to be tested. Should be Json format.  | Json | Optional | {"Content-Type":"application/json","Accept":"application/json"}|
+[options="header"]
+|=======================
+| Header Name | Description | Type | Mandatory/Optional | Example
+| app_name | Give a name to the Rest Application which needs to be Tested.  | String | Optional |PetStore Test Application
+| base_url |The URL of the Rest Application which needs to test, should be in the format  <protocol>://<host>:<port>/<base_path> | String | Mandatory | https://myservice.io/v2
+| default_headers | Default headers which will be added to each of the RestAPI request headers which need to be tested. Should be Json format.  | Json | Optional | {"Content-Type":"application/json","Accept":"application/json"
+|=======================
 
 ## Test_Definitions :
 
@@ -42,11 +44,37 @@ As mentioned earlier, this represents rudimentary APIs that will be called and t
 ## Test_Suites:
 This represents the logical grouping of similar scenarios.
 
-| Header Name | Description | Type | Mandatory/Optional | Example |
-| ------ | ------ | ------ | ------ | ------ |
-| suite_unique_name| Name of the Test Suite should be unique. Duplicate names should not exist.   | String| Mandatory| user_crud_test_suite |
-| user_service_suitesuite_description| Description about the Test suite | String | Optional | Suite to evaluate a crud on the user_service.|
-| depends_on | Sometimes other Test Suite needs to execute first before the current Test Suite. Name of the Test Suite from suite_unique_name which it depends on.   | Comma Separated String | Optional | user_registration_suite,user_validation_suite |
-| suite_params | Parameters thats need to be passed into the Test Suite APIs | Json | Optional | {"user":"John"} |
-| suite_enable | To enable or disable invocations of APIs for the current suite. Default : TRUE. | Boolean | Optional | TRUE|
+[options="header"]
+|=======================
+| Header Name | Description | Format | Mandatory/Optional | Example |
+| test_execution_unique_name | Name of the Test Suite Execution. should be unique. Duplicate names should not exist.    | String | Mandatory | get_user_exec |
+| test_suite | The "suite_unique_name" field value read from the Test_Suite sheets for the respective test Suite. | String | Mandatory | user_service_suite |
+| test_cases | The "case_unique_name" field value read from test_definition sheets. Need to define that this test execution will be invoking test_definition provided in this field. Eg: get_user . The test_definition with ‘get_user’ case_unique_name  will be invoked for testing. | String | Mandatory | get_user |
+| depends_on | Sometimes other Test Suite Execution should be invoked before current Test Suite Execution. Name of the test_execution_unique_name which should execute first before executioning the current Test Suite Execution.  | Comma separated String | Optional |
+| create_user_exec | test_execution_params | Parameters to be included to the current Test suite execution | Json | Optional | {"user_name" : "Kim"} |
+| test_execution_enable | To enable or disable invocations of test suite execution . Default : TRUE. | Boolean | Optional | TRUE |
+| assertion | Any additional assertions that has to be made on top of the tests that are executed at the API level | {   "Assert1": {   "condition": [    "<assert_type>",  "<actual>",<expected> ], "message": "<message>"   } } . eg: To check if the response payload of depends_on’s test suite execution has a field value as expected.  | Json | Optional | ``
+{ "Assert1": {
+"condition": [  "equal", "${user_exec.user_api.response[0].name}",    "Tom"],"message": "Validation success"
+  },
+  "Assert2": {"condition": [
+"not_null",
+"${user_exec.user_api.response[0].id}"],"message": "Validation success"
+  }
+}
+``
 
+| function |Restel functions to modify the payloads of one test case and pass as variable/argument to another test case.Should be a predefined format::
+``
+{"<var_name>": 
+{"operation": "<FUN_OPS>",
+"data": "<input>",
+"args": "<other args>",}
+}
+```| Json |  Optional | ``` {
+  "val": {
+"operation": "remove",
+  "data": "${get_pet_exec.get_pet.response.groups[0]}"
+  }
+}
+``
