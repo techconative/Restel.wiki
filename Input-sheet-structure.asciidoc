@@ -43,7 +43,7 @@ As mentioned earlier, this represents rudimentary APIs that will be called and t
 | accepted_status_code | To validate/check if the api call status code is within the one of the accepted_status_code. Should be one or list of status codes  | Comma separated numbers | Mandatory | 201
 |=======================
 
-## Test_Suites:
+## Test_Scenarios:
 This represents the logical grouping of similar scenarios.
 
 [options="header"]
