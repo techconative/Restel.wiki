@@ -1,10 +1,12 @@
 == https://github.com/techconative/Restel/wiki[Home]
 
-== https://github.com/techconative/Restel/wiki/Assertion[Assertion]
+== https://github.com/techconative/Restel/wiki/Features[Features]
 
 == https://github.com/techconative/Restel/wiki/Building-blocks[Building blocks]
 
 == https://github.com/techconative/Restel/wiki/Input-sheet-structure[Input sheet structure]
+
+== https://github.com/techconative/Restel/wiki/Assertion[Assertion]
 
 == https://github.com/techconative/Restel/wiki/Matchers[Matchers]
 
